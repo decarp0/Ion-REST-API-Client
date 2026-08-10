@@ -12,6 +12,7 @@ import { AppHeader } from "@/app/header";
 import { AppFooter } from "@/app/footer";
 import { CookieClearDialog } from "@/app/cookie-clear-dialog";
 import { SectionDialog } from "@/app/section-dialog";
+import { StartView } from "@/app/start-view";
 
 export function AppShell() {
   const {
@@ -33,6 +34,7 @@ export function AppShell() {
     <WorkspaceProvider value={workspaceValue}>
       <main className="flex h-screen min-h-0 w-full flex-col gap-4 overflow-hidden bg-background p-8 text-foreground">
         <AppHeader />
+        {collection.id ? (
         <section
           className="grid min-h-0 min-w-0 flex-1 gap-4 overflow-hidden"
           style={{
@@ -64,6 +66,11 @@ export function AppShell() {
             </>
           )}
         </section>
+        ) : (
+          <section className="min-h-0 min-w-0 flex-1 overflow-auto">
+            <StartView />
+          </section>
+        )}
         <AppFooter
           message={message}
           collectionName={collection.name}

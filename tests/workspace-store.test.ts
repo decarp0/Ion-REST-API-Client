@@ -5,10 +5,10 @@ import {
 } from "../src/app/workspace-store";
 
 describe("workspaceReducer", () => {
-  it("starts with the demo collection and no environment", () => {
-    expect(initialWorkspaceState.collection.id).toBe("demo");
+  it("starts without a collection or environment", () => {
+    expect(initialWorkspaceState.collection.id).toBe("");
     expect(initialWorkspaceState.environment).toBeUndefined();
-    expect(initialWorkspaceState.selectedId).toBe("health");
+    expect(initialWorkspaceState.selectedId).toBe("");
   });
 
   it("replaces fields and supports functional updates", () => {

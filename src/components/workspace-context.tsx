@@ -24,6 +24,9 @@ export interface WorkspaceContextValue {
   download: (name: string, value: unknown) => void;
   exportCollectionArchive: () => Promise<Blob>;
   createRequest: (location?: RequestLocation) => void;
+  createCollection: () => Promise<void>;
+  closeCollection: () => void;
+  saveCollection: () => Promise<void>;
   deleteRequest: (request: RequestDefinition) => Promise<void>;
   deleteSection: (section: CollectionSection) => Promise<void>;
   createSection: (location?: RequestLocation) => void;

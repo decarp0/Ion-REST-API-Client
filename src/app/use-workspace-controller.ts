@@ -17,6 +17,9 @@ import { useCollectionLoading } from "@/modules/collection/loading";
 import { useWorkspaceStore } from "@/app/workspace-store";
 import { CookieJar, type Cookie } from "@/modules/cookies/jar";
 import { getSecret, secretScope } from "@/modules/secrets/store";
+import { emptyCollection, emptyRequest } from "@/app/workspace-store";
+import { saveNativeCollection, saveNativeCollectionManifest } from "@/modules/collection/storage";
+import { open as openDialog } from "@tauri-apps/plugin-dialog";
 
 export function useWorkspaceController() {
   const cookieJars = useRef(new Map<string, CookieJar>());
@@ -108,6 +111,67 @@ export function useWorkspaceController() {
     createEnvironment,
     deleteEnvironment,
   } = environmentWorkflow;
+  const createCollection = async () => {
+    let collectionDirectory = "";
+    let collectionName = "New Collection";
+    if ("__TAURI_INTERNALS__" in window) {
+      const selected = await openDialog({ directory: true, multiple: false });
+      if (typeof selected !== "string") return;
+      collectionDirectory = selected;
+      collectionName = selected.split(/[\\/]/).filter(Boolean).pop() || collectionName;
+    }
+    const nextCollection = {
+      ...emptyCollection,
+      id: collectionName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "collection",
+      name: collectionName,
+    };
+    if (collectionDirectory) await saveNativeCollectionManifest(collectionDirectory, nextCollection);
+    setCollection(nextCollection);
+    setEnvironment(undefined);
+    setEnvironments([]);
+    setSelectedId("");
+    setDraft(emptyRequest);
+    setCollectionDirectory(collectionDirectory);
+    setCollectionSource(collectionDirectory);
+    setActiveView("request");
+    setMessage("New Collection created");
+  };
+  const closeCollection = () => {
+    setCollection(emptyCollection);
+    setEnvironment(undefined);
+    setEnvironments([]);
+    setSelectedId("");
+    setDraft(emptyRequest);
+    setCollectionFile(undefined);
+    setEnvironmentFile(undefined);
+    setCollectionSource("");
+    setCollectionDirectory("");
+    setEnvironmentSource("");
+    setActiveView("request");
+    setMessage("Collection closed");
+  };
+  const saveCollection = async () => {
+    const nextCollection = selectedId && collection.requests.some((request) => request.id === selectedId)
+      ? {
+          ...collection,
+          requests: collection.requests.map((request) =>
+            request.id === selectedId ? draft : request,
+          ),
+        }
+      : collection;
+    setCollection(nextCollection);
+    try {
+      if (collectionDirectory) {
+        await saveNativeCollection(collectionDirectory, nextCollection);
+        setMessage("Collection saved");
+        return;
+      }
+      download("collection.zip", await exportCollectionArchive(nextCollection));
+      setMessage("Collection exported");
+    } catch (error) {
+      setMessage(`Could not save Collection: ${String(error)}`);
+    }
+  };
   const visibleRequests = useMemo(
     () =>
       collection.requests.filter((request) => {
@@ -247,6 +311,9 @@ export function useWorkspaceController() {
     setDraft,
     exportCollectionArchive: () => exportCollectionArchive(collection),
     createRequest,
+    createCollection,
+    closeCollection,
+    saveCollection,
     deleteRequest,
     deleteSection,
     createSection,

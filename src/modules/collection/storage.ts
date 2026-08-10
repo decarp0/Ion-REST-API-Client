@@ -50,6 +50,31 @@ export async function saveNativeCollectionManifest(
   if (manifest) await writeNativeCollectionFile(directory, manifest);
 }
 
+export async function saveNativeCollection(
+  directory: string,
+  collection: Collection,
+): Promise<void> {
+  const files = collectionFiles(collection);
+  const currentPaths = new Set(files.map((file) => file.path));
+  const existingFiles = await loadNativeCollectionDirectory(directory);
+  for (const existingFile of existingFiles) {
+    if (
+      (existingFile.path.startsWith("requests/") ||
+        existingFile.path.startsWith("environments/")) &&
+      !currentPaths.has(existingFile.path)
+    ) {
+      try {
+        await remove(`${directory}/${existingFile.path}`);
+      } catch (error) {
+        if (!String(error).includes("No such file or directory")) throw error;
+      }
+    }
+  }
+  for (const file of files) {
+    await writeNativeCollectionFile(directory, file);
+  }
+}
+
 function sectionPath(section: CollectionSection): string {
   const segments = [section.service, section.domain, section.resource, section.name]
     .filter((value): value is string => Boolean(value))

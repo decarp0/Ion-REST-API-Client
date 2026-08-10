@@ -7,12 +7,15 @@ import { ReloadEnvironmentItem } from "@/modules/resource/toolbar/environment/re
 import { ExportCollectionItem } from "@/modules/resource/toolbar/file/export-collection/item";
 import { OpenCollectionItem } from "@/modules/resource/toolbar/file/open-collection/item";
 import { ReloadCollectionItem } from "@/modules/resource/toolbar/file/reload-collection/item";
+import { SaveCollectionItem } from "@/modules/resource/toolbar/file/save-collection/item";
+import { CloseCollectionItem } from "@/modules/resource/toolbar/file/close-collection/item";
 import { CookieIcon, FileIcon, GlobeIcon } from "lucide-react";
 import { GenericMenubarItem } from "@/components/generic-menubar";
 
 export function ResourceToolbar() {
   const {
     environment,
+    collection,
     collectionFile,
     environmentFile,
     importResource,
@@ -20,6 +23,8 @@ export function ResourceToolbar() {
     download,
     exportCollectionArchive,
     openCollectionDirectory,
+    closeCollection,
+    saveCollection,
     setActiveView,
     requestClearCookiesConfirmation,
   } = useWorkspace();
@@ -31,7 +36,9 @@ export function ResourceToolbar() {
       items: [
         <OpenCollectionItem key="open" openCollectionDirectory={openCollectionDirectory} importResource={importResource} />,
         <ReloadCollectionItem key="reload" collectionFile={collectionFile} reload={reload} />,
+        <SaveCollectionItem key="save" collectionId={collection.id} saveCollection={saveCollection} />,
         <ExportCollectionItem key="export" exportCollectionArchive={exportCollectionArchive} download={download} />,
+        <CloseCollectionItem key="close" collectionId={collection.id} closeCollection={closeCollection} />,
       ],
     },
     {

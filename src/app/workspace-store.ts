@@ -13,15 +13,20 @@ export interface CollectionSectionDialog {
   section?: CollectionSection;
 }
 
-export const demoCollection: Collection = {
+export const emptyRequest: RequestDefinition = {
+  id: "",
+  name: "",
+  method: "GET",
+  path: "",
+  body: { type: "none" },
+  authentication: { mode: "none" },
+};
+
+export const emptyCollection: Collection = {
   schemaVersion: "1.0",
-  id: "demo",
-  name: "Demo Collection",
-  requests: [{
-    id: "health", name: "Health check", service: "demo", domain: "system",
-    resource: "health", method: "GET", path: "{{operationBaseUrl}}/health",
-    body: { type: "none" }, authentication: { mode: "none" },
-  }],
+  id: "",
+  name: "",
+  requests: [],
 };
 
 export interface WorkspaceState {
@@ -48,12 +53,12 @@ export interface WorkspaceState {
 }
 
 export const initialWorkspaceState: WorkspaceState = {
-  collection: demoCollection,
+  collection: emptyCollection,
   environments: [],
-  selectedId: demoCollection.requests[0].id,
+  selectedId: "",
   query: "",
   methodFilter: "all",
-  draft: demoCollection.requests[0],
+  draft: emptyRequest,
   message: "",
   response: "",
   responseHeaders: {},
