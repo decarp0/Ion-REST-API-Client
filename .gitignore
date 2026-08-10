@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Local files and operating-system metadata
+.DS_Store
+.scratch/
+*.log
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# Private example collections and generated exports
+collection-test/*
+scripts/
+
+# Local editor configuration
+.idea/
+.vscode/
+
+# Internal working instructions
+instructions.md
+
+#docs
+docs/
+!docs/public/
