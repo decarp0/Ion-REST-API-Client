@@ -1,5 +1,7 @@
 # Ion REST API Client
 
+![Ion REST API Client screenshot](docs/public/screenshot-01.png)
+
 Ion REST API Client is a standalone, open-source desktop application for creating,
 organizing, and executing HTTP requests. It provides a lightweight workflow
 around file-backed Collections and independently managed Environments, without
