@@ -25,6 +25,9 @@ scripts/
 # Internal working instructions
 instructions.md
 
-#docs
+# Internal documentation, except published documentation
 docs/
+!docs/
+docs/*
 !docs/public/
+!docs/public/**
